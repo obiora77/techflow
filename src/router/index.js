@@ -1,19 +1,43 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import HeroSection from '@/components/section/HeroSection.vue'
+import NotFound from '@/views/NotFound.vue'
+import Signup from '@/views/SignupForm.vue'
+import Pricing from '@/components/section/PricingPage.vue'
+import About from '@/views/nav/AboutPage.vue'
+import Contact from '../views/nav/ContactPage.vue'
+
 
 const routes = [
   {
     path: '/',
-    name: 'home',
-    component: HomeView
+    component: HeroSection
   },
+
+  {
+    path: '/pricing',
+    component: Pricing
+  },
+
+  {
+    path: '/signup',
+    name: 'Signup',
+    component: Signup
+  },
+
   {
     path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
+    component: About
+  },
+  
+  {
+    path: '/contact',
+    component: Contact
+  },
+   // catchall 404
+  {
+    path: '/:catchAll(.*)',
+    name: 'NotFound',
+    component: NotFound
   }
 ]
 
